@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  posts     Post[]
+}
+
+model Post {
+  id                Int               @id @default(autoincrement())
+  title             String
+  body              String
+  tags              String[]
+  publicationStatus PublicationStatus @default(DRAFT)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  userId            Int
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments          Comment[]
+}
+
+model Comment {
+  id         Int      @id @default(autoincrement())
+  authorName String   @default("Anonymous")
+  body       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  postId     Int
+  post       Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
