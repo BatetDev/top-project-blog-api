@@ -7,6 +7,7 @@ import {
   deletePost,
 } from '../controllers/postController.js';
 import { requireAuth } from '../middleware/auth.js';
+import commentRoutes from './commentRoutes.js';
 
 const router = Router();
 
@@ -18,5 +19,8 @@ router.get('/:postId', getPostById);
 router.post('/', requireAuth, createPost);
 router.put('/', requireAuth, updatePost);
 router.delete('/', requireAuth, deletePost);
+
+// Re-route nested comment endpoints: /api/posts/:postId/comments
+router.use('/:postId/comments', commentRoutes);
 
 export default router;
