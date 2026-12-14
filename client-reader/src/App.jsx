@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import PostList from './pages/PostList.jsx';
+import PostDetail from './pages/PostDetail.jsx';
 
 function App() {
   return (
@@ -17,12 +18,7 @@ function App() {
         <main className='max-w-4xl mx-auto'>
           <Routes>
             <Route path='/' element={<PostList />} />
-            <Route
-              path='/posts/:postId'
-              element={
-                <div className='text-gray-400'>Post detail coming next...</div>
-              }
-            />
+            <Route path='/posts/:postId' element={<PostDetail />} />
           </Routes>
         </main>
       </div>
