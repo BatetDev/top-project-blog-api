@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Login from './pages/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -35,7 +36,7 @@ function App() {
             <Login onLoginSuccess={(newToken) => setToken(newToken)} />
           ) : (
             <Routes>
-              <Route path='/' element={<div>Dashboard placeholder</div>} />
+              <Route path='/' element={<Dashboard token={token} />} />
             </Routes>
           )}
         </main>
