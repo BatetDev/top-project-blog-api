@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Login from './pages/Login.jsx';
 
 function App() {
+  const [token, setToken] = useState(localStorage.getItem('token'));
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    setToken(null);
+  };
+
   return (
     <BrowserRouter>
       <div className='min-h-screen bg-gray-900 text-gray-100 p-8'>
@@ -11,12 +20,24 @@ function App() {
           >
             Author Admin
           </Link>
+          {token && (
+            <button
+              onClick={handleLogout}
+              className='px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-sm text-gray-300 rounded border border-gray-700 transition'
+            >
+              Log Out
+            </button>
+          )}
         </header>
 
         <main className='max-w-5xl mx-auto'>
-          <Routes>
-            <Route path='/' element={<div>Dashboard placeholder</div>} />
-          </Routes>
+          {!token ? (
+            <Login onLoginSuccess={(newToken) => setToken(newToken)} />
+          ) : (
+            <Routes>
+              <Route path='/' element={<div>Dashboard placeholder</div>} />
+            </Routes>
+          )}
         </main>
       </div>
     </BrowserRouter>
