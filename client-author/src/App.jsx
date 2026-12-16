@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import PostForm from './pages/PostForm.jsx';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -37,6 +38,11 @@ function App() {
           ) : (
             <Routes>
               <Route path='/' element={<Dashboard token={token} />} />
+              <Route path='/posts/new' element={<PostForm token={token} />} />
+              <Route
+                path='/posts/:postId/edit'
+                element={<PostForm token={token} />}
+              />
             </Routes>
           )}
         </main>

@@ -17,8 +17,8 @@ router.get('/:postId', getPostById);
 
 // Protected routes (Author only)
 router.post('/', requireAuth, createPost);
-router.put('/', requireAuth, updatePost);
-router.delete('/', requireAuth, deletePost);
+router.put('/:postId', requireAuth, updatePost);
+router.delete('/:postId', requireAuth, deletePost);
 
 // Re-route nested comment endpoints: /api/posts/:postId/comments
 router.use('/:postId/comments', commentRoutes);
