@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { API_URL } from '../config.js';
 
@@ -15,13 +15,13 @@ function PostForm({ token }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchComments = () => {
+  const fetchComments = useCallback(() => {
     if (!isEditMode) return;
     fetch(`${API_URL}/posts/${postId}/comments`)
       .then((res) => res.json())
       .then((data) => setComments(data.comments || []))
       .catch((err) => console.error('Error fetching comments:', err));
-  };
+  }, [isEditMode, postId]);
 
   useEffect(() => {
     if (!isEditMode) return;
@@ -40,7 +40,7 @@ function PostForm({ token }) {
       .finally(() => setLoading(false));
 
     fetchComments();
-  }, [postId]);
+  }, [postId, isEditMode, fetchComments]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
