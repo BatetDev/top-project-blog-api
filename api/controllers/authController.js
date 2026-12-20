@@ -73,7 +73,7 @@ export const login = async (req, res) => {
       return res.status(401).json({ error: 'Invalid username or password' });
     }
 
-    // Payload to embed in the otken (do NOT include the password!)
+    // Payload to embed in the token (do NOT include the password!)
     const payload = {
       id: user.id,
       username: user.username,
