@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { API_URL } from '../config.js';
 
@@ -21,7 +21,7 @@ function PostDetail() {
 
   const [comments, setComments] = useState([]);
 
-  const fetchComments = () => {
+  const fetchComments = useCallback(() => {
     fetch(`${API_URL}/posts/${postId}/comments`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch comments');
@@ -29,11 +29,11 @@ function PostDetail() {
       })
       .then((data) => setComments(data.comments))
       .catch((err) => console.error('Error fetching comments:', err));
-  };
+  }, [postId]);
 
   useEffect(() => {
     fetchComments();
-  }, [postId]);
+  }, [postId, fetchComments]);
 
   const [authorName, setAuthorName] = useState('');
   const [commentBody, setCommentBody] = useState('');
