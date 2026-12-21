@@ -60,25 +60,27 @@ export const createComment = async (req, res) => {
 // DELETE /api/posts/:postId/comments/:commentId (Author only)
 export const deleteComment = async (req, res) => {
   try {
+    const postId = parseInt(req.params.postId, 10);
     const commentId = parseInt(req.params.commentId, 10);
-    if (isNaN(commentId)) {
-      // 400 Bad Request
-      return res.status(400).json({ error: 'Invalid comment ID' });
+
+    if (isNaN(postId) || isNaN(commentId)) {
+      return res.status(400).json({ error: 'Invalid ID parameter' });
     }
 
-    await prisma.comment.delete({
-      where: { id: commentId },
+    const result = await prisma.comment.deleteMany({
+      where: {
+        id: commentId,
+        postId: postId, // Enforces that comment belongs to this specific post
+      },
     });
 
-    // 200 OK: Standard success response
+    if (result.count === 0) {
+      return res.status(404).json({ error: 'Comment not found on this post' });
+    }
+
     res.json({ message: 'Comment deleted successfully' });
   } catch (error) {
-    if (error.code === 'P2025') {
-      // 404 Not Found: Record to delete does not exists
-      return res.status(404).json({ error: 'Comment not found' });
-    }
     console.error('Error deleting comment:', error);
-    // 500 Internal Server Error
     res.status(500).json({ error: 'Internal server error' });
   }
 };
