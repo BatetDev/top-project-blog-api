@@ -107,6 +107,9 @@ export const updatePost = async (req, res) => {
 
     res.json({ message: 'Post updated successfully', post: updatedPost });
   } catch (error) {
+    if (error.code === 'P2025') {
+      return res.status(404).json({ error: 'Post not found' });
+    }
     console.error('Error updating post:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
@@ -127,7 +130,10 @@ export const deletePost = async (req, res) => {
 
     res.json({ message: 'Post deleted successfully' });
   } catch (error) {
-    console.error('Error deleting post:', error);
+    if (error.code === 'P2025') {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+    console.error('Error updating post:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 };
