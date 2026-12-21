@@ -36,6 +36,12 @@ app.get('/api', (req, res) => {
   res.json({ message: 'Blog API is running!' });
 });
 
+// Global error-handling middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: 'Internal server error' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
